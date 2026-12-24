@@ -29,7 +29,7 @@ export component Settings inherits ScrollView {
         spacing: 12px;
         padding-right: 12px;
         Text { text: "Settings"; font-size: 20px; font-weight: 700; color: Theme.text; }
-        Text { text: "Tweak how rproc samples and displays system data."; color: Theme.text-dim; }
+        Text { text: "Tweak how rustmon samples and displays system data."; color: Theme.text-dim; }
 
         Card {
             VerticalLayout {
@@ -108,7 +108,7 @@ export component Settings inherits ScrollView {
                 spacing: 8px;
                 Text { text: "Background history"; font-weight: 700; font-size: 15px; color: Theme.text; }
                 Text {
-                    text: "Run a tiny background process that records the last 60 s of CPU, memory, disk, network and GPU activity, so rproc shows recent history the moment you reopen it — even after a restart.";
+                    text: "Run a tiny background process that records the last 60 s of CPU, memory, disk, network and GPU activity, so rustmon shows recent history the moment you reopen it — even after a restart.";
                     color: Theme.text-dim; font-size: 11px; wrap: word-wrap;
                 }
                 Check {
@@ -144,7 +144,7 @@ export component Settings inherits ScrollView {
                 spacing: 8px;
                 Text { text: "GPU monitoring"; font-weight: 700; font-size: 15px; color: Theme.text; }
                 Text {
-                    text: "Read GPU utilization, VRAM, temperature and power. On NVIDIA this loads the NVML/CUDA libraries (~20 MB resident). Turn it off to reclaim that memory if you don't need GPU stats — restart rproc for the full saving once it has been loaded.";
+                    text: "Read GPU utilization, VRAM, temperature and power. On NVIDIA this loads the NVML/CUDA libraries (~20 MB resident). Turn it off to reclaim that memory if you don't need GPU stats — restart rustmon for the full saving once it has been loaded.";
                     color: Theme.text-dim; font-size: 11px; wrap: word-wrap;
                 }
                 Check {

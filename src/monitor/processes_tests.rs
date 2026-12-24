@@ -42,8 +42,8 @@ fn derive_status_unknown_state_passes_through_verbatim() {
 
 #[test]
 fn find_config_paths_returns_empty_for_unknown_binary() {
-    // No `.unlikely_to_exist_xyz_123_rproc` dir under HOME or /etc.
-    let paths = find_config_paths("unlikely_to_exist_xyz_123_rproc", "");
+    // No `.unlikely_to_exist_xyz_123_rustmon` dir under HOME or /etc.
+    let paths = find_config_paths("unlikely_to_exist_xyz_123_rustmon", "");
     assert!(paths.is_empty(), "expected empty, got {paths:?}");
 }
 

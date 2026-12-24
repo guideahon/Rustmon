@@ -215,7 +215,7 @@ pub fn cache_dir() -> io::Result<PathBuf> {
                 .map(|h| PathBuf::from(h).join(".cache"))
         })
         .ok_or_else(|| io::Error::new(io::ErrorKind::NotFound, "no HOME or XDG_CACHE_HOME"))?;
-    let dir = base.join("rproc");
+    let dir = base.join("rustmon");
     std::fs::create_dir_all(&dir)?;
     Ok(dir)
 }

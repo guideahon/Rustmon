@@ -44,20 +44,20 @@
         # Build deps-only crate for layer caching
         cargoArtifacts = craneLib.buildDepsOnly commonArgs;
 
-        rproc = craneLib.buildPackage (commonArgs // {
+        rustmon = craneLib.buildPackage (commonArgs // {
           inherit cargoArtifacts;
 
           postFixup = ''
-            patchelf --add-rpath ${runtimeLibPath} $out/bin/rproc
+            patchelf --add-rpath ${runtimeLibPath} $out/bin/rustmon
           '';
         });
       in
       {
-        packages.default = rproc;
+        packages.default = rustmon;
 
         apps.default = {
           type = "app";
-          program = "${rproc}/bin/rproc";
+          program = "${rustmon}/bin/rustmon";
         };
 
         devShells.default = pkgs.mkShell {

@@ -3,7 +3,7 @@
 //! moment it opens — even after a full restart.
 //!
 //! Lifecycle:
-//! - `rproc --daemon` is the explicit entry point (systemd, manual launch).
+//! - `rustmon --daemon` is the explicit entry point (systemd, manual launch).
 //! - `spawn_if_absent()` is what the GUI calls on startup: it forks the
 //!   current binary with `--daemon`, detaches it via `setsid(2)`, and
 //!   lets the new process orphan-adopt onto PID 1. Closing the GUI then
@@ -133,7 +133,7 @@ pub fn run() -> anyhow::Result<()> {
         };
 
         if let Err(e) = ring.append(&sample) {
-            eprintln!("rprocd: failed to append sample: {e}");
+            eprintln!("rustmond: failed to append sample: {e}");
         }
 
         let elapsed = now.elapsed();
@@ -143,14 +143,14 @@ pub fn run() -> anyhow::Result<()> {
     }
 }
 
-/// Spawn `rproc --daemon` as a detached background process if none is
+/// Spawn `rustmon --daemon` as a detached background process if none is
 /// running. Best-effort: any failure is logged to stderr but doesn't
 /// block the GUI from starting.
 pub fn spawn_if_absent() {
     let pid_path = match pidfile::pid_path() {
         Ok(p) => p,
         Err(e) => {
-            eprintln!("rproc: cache dir unavailable, skipping background sampler: {e}");
+            eprintln!("rustmon: cache dir unavailable, skipping background sampler: {e}");
             return;
         }
     };
@@ -160,7 +160,7 @@ pub fn spawn_if_absent() {
     let exe = match std::env::current_exe() {
         Ok(p) => p,
         Err(e) => {
-            eprintln!("rproc: cannot locate current_exe, skipping background sampler: {e}");
+            eprintln!("rustmon: cannot locate current_exe, skipping background sampler: {e}");
             return;
         }
     };
@@ -187,7 +187,7 @@ pub fn spawn_if_absent() {
     };
 
     if let Err(e) = spawn {
-        eprintln!("rproc: failed to spawn background sampler: {e}");
+        eprintln!("rustmon: failed to spawn background sampler: {e}");
     }
 }
 

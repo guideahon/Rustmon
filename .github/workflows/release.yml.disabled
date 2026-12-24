@@ -40,22 +40,22 @@ jobs:
       - name: Package tarball
         run: |
           mkdir -p dist
-          cp target/release/rproc dist/
+          cp target/release/rustmon dist/
           cd dist
-          tar czf rproc-${GITHUB_REF_NAME}-linux-x86_64.tar.gz rproc
-          sha256sum rproc-${GITHUB_REF_NAME}-linux-x86_64.tar.gz > rproc-${GITHUB_REF_NAME}-linux-x86_64.tar.gz.sha256
+          tar czf rustmon-${GITHUB_REF_NAME}-linux-x86_64.tar.gz rustmon
+          sha256sum rustmon-${GITHUB_REF_NAME}-linux-x86_64.tar.gz > rustmon-${GITHUB_REF_NAME}-linux-x86_64.tar.gz.sha256
 
       - name: Upload binary artifact
         uses: actions/upload-artifact@v6
         with:
-          name: rproc-binary
-          path: target/release/rproc
+          name: rustmon-binary
+          path: target/release/rustmon
           retention-days: 1
 
       - name: Upload tarball
         uses: actions/upload-artifact@v6
         with:
-          name: rproc-tarball
+          name: rustmon-tarball
           path: dist/*
 
   build-deb:
@@ -74,11 +74,11 @@ jobs:
       - name: Download prebuilt binary
         uses: actions/download-artifact@v6
         with:
-          name: rproc-binary
+          name: rustmon-binary
           path: target/release
 
       - name: Restore binary permissions
-        run: chmod +x target/release/rproc
+        run: chmod +x target/release/rustmon
 
       - name: Build .deb
         run: cargo deb --no-build --no-strip --output dist/
@@ -86,7 +86,7 @@ jobs:
       - name: Upload .deb
         uses: actions/upload-artifact@v6
         with:
-          name: rproc-deb
+          name: rustmon-deb
           path: dist/*.deb
 
   build-rpm:
@@ -105,13 +105,13 @@ jobs:
       - name: Download prebuilt binary
         uses: actions/download-artifact@v6
         with:
-          name: rproc-binary
+          name: rustmon-binary
           path: target/release
 
       - name: Restore binary permissions and strip
         run: |
-          chmod +x target/release/rproc
-          strip target/release/rproc || true
+          chmod +x target/release/rustmon
+          strip target/release/rustmon || true
 
       - name: Build .rpm
         run: cargo generate-rpm
@@ -119,7 +119,7 @@ jobs:
       - name: Upload .rpm
         uses: actions/upload-artifact@v6
         with:
-          name: rproc-rpm
+          name: rustmon-rpm
           path: target/generate-rpm/*.rpm
 
   build-flatpak:
@@ -142,8 +142,8 @@ jobs:
       - name: Build Flatpak bundle
         uses: flathub-infra/flatpak-github-actions/flatpak-builder@master
         with:
-          bundle: rproc-${{ github.ref_name }}-x86_64.flatpak
-          manifest-path: packaging/flatpak/io.github.trystan_sa.rproc.yml
+          bundle: rustmon-${{ github.ref_name }}-x86_64.flatpak
+          manifest-path: packaging/flatpak/io.github.guideahon.rustmon.yml
           cache-key: flatpak-builder-${{ github.sha }}
 
 
@@ -157,32 +157,32 @@ jobs:
       - name: Download prebuilt binary
         uses: actions/download-artifact@v6
         with:
-          name: rproc-binary
+          name: rustmon-binary
           path: target/release
 
       - name: Restore binary permissions
-        run: chmod +x target/release/rproc
+        run: chmod +x target/release/rustmon
 
       - name: Build AppImage
         run: |
           mkdir -p AppDir/usr/bin
-          cp target/release/rproc AppDir/usr/bin/
-          cp packaging/io.github.trystan_sa.rproc.desktop AppDir/
-          cp packaging/icons/hicolor/scalable/apps/io.github.trystan_sa.rproc.svg \
-             AppDir/io.github.trystan_sa.rproc.svg
+          cp target/release/rustmon AppDir/usr/bin/
+          cp packaging/io.github.guideahon.rustmon.desktop AppDir/
+          cp packaging/icons/hicolor/scalable/apps/io.github.guideahon.rustmon.svg \
+             AppDir/io.github.guideahon.rustmon.svg
           cp packaging/appimage/AppRun AppDir/AppRun
           chmod +x AppDir/AppRun
           curl --retry 5 --retry-connrefused --retry-delay 5 -sSfL -o appimagetool \
             https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
           chmod +x appimagetool
           ./appimagetool --appimage-extract
-          ./squashfs-root/AppRun AppDir rproc-${{ github.ref_name }}-x86_64.AppImage
+          ./squashfs-root/AppRun AppDir rustmon-${{ github.ref_name }}-x86_64.AppImage
 
       - name: Upload AppImage
         uses: actions/upload-artifact@v6
         with:
-          name: rproc-appimage
-          path: rproc-*.AppImage
+          name: rustmon-appimage
+          path: rustmon-*.AppImage
 
   release:
     needs: [build-binary, build-deb, build-rpm, build-flatpak, build-appimage]
@@ -203,7 +203,7 @@ jobs:
         uses: actions/download-artifact@v6
         with:
           path: dist
-          pattern: rproc-*
+          pattern: rustmon-*
           merge-multiple: true
 
       - name: List artifacts
@@ -239,7 +239,7 @@ jobs:
   # secrets (Settings -> Secrets and variables -> Actions):
   #   AUR_USERNAME, AUR_EMAIL, AUR_SSH_PRIVATE_KEY (matching pubkey
   #   uploaded to https://aur.archlinux.org/account/<user>).
-  # The AUR package "rproc-bin" must already exist.
+  # The AUR package "rustmon-bin" must already exist.
   publish-aur:
     needs: release
     if: ${{ needs.release.result == 'success' }}
@@ -252,7 +252,7 @@ jobs:
       - name: Download tarball artifact
         uses: actions/download-artifact@v6
         with:
-          name: rproc-tarball
+          name: rustmon-tarball
           path: dist
 
       - name: Refresh PKGBUILD
@@ -261,11 +261,11 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           pkgbuild=packaging/aur/PKGBUILD
           declare -A sums=(
-            [bin]=$(sha256sum "dist/rproc-${GITHUB_REF_NAME}-linux-x86_64.tar.gz" | awk '{print $1}')
-            [desktop]=$(sha256sum packaging/io.github.trystan_sa.rproc.desktop | awk '{print $1}')
-            [metainfo]=$(sha256sum packaging/io.github.trystan_sa.rproc.metainfo.xml | awk '{print $1}')
-            [svg]=$(sha256sum packaging/icons/hicolor/scalable/apps/io.github.trystan_sa.rproc.svg | awk '{print $1}')
-            [service]=$(sha256sum packaging/rprocd.system.service | awk '{print $1}')
+            [bin]=$(sha256sum "dist/rustmon-${GITHUB_REF_NAME}-linux-x86_64.tar.gz" | awk '{print $1}')
+            [desktop]=$(sha256sum packaging/io.github.guideahon.rustmon.desktop | awk '{print $1}')
+            [metainfo]=$(sha256sum packaging/io.github.guideahon.rustmon.metainfo.xml | awk '{print $1}')
+            [svg]=$(sha256sum packaging/icons/hicolor/scalable/apps/io.github.guideahon.rustmon.svg | awk '{print $1}')
+            [service]=$(sha256sum packaging/rustmond.system.service | awk '{print $1}')
             [license]=$(sha256sum LICENSE | awk '{print $1}')
           )
           sed -i \
@@ -280,7 +280,7 @@ jobs:
       - name: Publish to AUR
         uses: KSXGitHub/github-actions-deploy-aur@v2.7.2
         with:
-          pkgname: rproc-bin
+          pkgname: rustmon-bin
           pkgbuild: packaging/aur/PKGBUILD
           commit_username: ${{ secrets.AUR_USERNAME }}
           commit_email: ${{ secrets.AUR_EMAIL }}

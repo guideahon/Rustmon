@@ -423,11 +423,11 @@ fn apply_detail(window: &MainWindow, state: &State, snap: &Snapshot, attribution
                 subtitle = format!("{} · driver {}", g.vendor, g.driver);
                 if g.util_pct.is_nan() {
                     gpu_warning = if g.vendor.eq_ignore_ascii_case("Intel") {
-                        "rproc could not open the Intel i915/xe perf PMU. The kernel requires \
+                        "rustmon could not open the Intel i915/xe perf PMU. The kernel requires \
                          CAP_PERFMON, or kernel.perf_event_paranoid ≤ 2, to read GPU engine counters."
                             .into()
                     } else {
-                        "rproc could not read this GPU's utilization counter. The kernel requires \
+                        "rustmon could not read this GPU's utilization counter. The kernel requires \
                          elevated permissions to access the perf PMU."
                             .into()
                     };

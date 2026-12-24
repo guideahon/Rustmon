@@ -1,5 +1,5 @@
 [package]
-name = "rproc"
+name = "rustmon"
 version = "0.3.6"
 edition = "2024"
 description = "Resource & process monitor for Linux, inspired by Windows 11 Task Manager"
@@ -37,33 +37,33 @@ strip = true
 panic = "abort"
 
 [package.metadata.deb]
-maintainer = "Trystan Sarrade <trystan.sarrade@somanyways.co>"
+maintainer = "Rustmon contributors"
 section = "utils"
 priority = "optional"
 depends = "$auto"
 extended-description = """\
-rproc is a resource and process monitor for Linux, inspired by the
+rustmon is a resource and process monitor for Linux, inspired by the
 Windows 11 Task Manager. It shows live CPU, memory, disk, network and
 GPU usage along with the full process tree, services and startup
 entries."""
 assets = [
-    ["target/release/rproc", "usr/bin/", "755"],
-    ["packaging/io.github.trystan_sa.rproc.desktop", "usr/share/applications/", "644"],
-    ["packaging/io.github.trystan_sa.rproc.metainfo.xml", "usr/share/metainfo/", "644"],
-    ["packaging/icons/hicolor/scalable/apps/io.github.trystan_sa.rproc.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
-    ["packaging/rprocd.system.service", "usr/lib/systemd/user/rprocd.service", "644"],
-    ["README.md", "usr/share/doc/rproc/README.md", "644"],
+    ["target/release/rustmon", "usr/bin/", "755"],
+    ["packaging/io.github.guideahon.rustmon.desktop", "usr/share/applications/", "644"],
+    ["packaging/io.github.guideahon.rustmon.metainfo.xml", "usr/share/metainfo/", "644"],
+    ["packaging/icons/hicolor/scalable/apps/io.github.guideahon.rustmon.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["packaging/rustmond.system.service", "usr/lib/systemd/user/rustmond.service", "644"],
+    ["README.md", "usr/share/doc/rustmon/README.md", "644"],
 ]
 
 [package.metadata.generate-rpm]
 license = "MIT"
 summary = "Resource and process monitor for Linux"
 assets = [
-    { source = "target/release/rproc", dest = "/usr/bin/rproc", mode = "755" },
-    { source = "packaging/io.github.trystan_sa.rproc.desktop", dest = "/usr/share/applications/io.github.trystan_sa.rproc.desktop", mode = "644" },
-    { source = "packaging/io.github.trystan_sa.rproc.metainfo.xml", dest = "/usr/share/metainfo/io.github.trystan_sa.rproc.metainfo.xml", mode = "644" },
-    { source = "packaging/icons/hicolor/scalable/apps/io.github.trystan_sa.rproc.svg", dest = "/usr/share/icons/hicolor/scalable/apps/io.github.trystan_sa.rproc.svg", mode = "644" },
-    { source = "packaging/rprocd.system.service", dest = "/usr/lib/systemd/user/rprocd.service", mode = "644" },
-    { source = "README.md", dest = "/usr/share/doc/rproc/README.md", mode = "644", doc = true },
+    { source = "target/release/rustmon", dest = "/usr/bin/rustmon", mode = "755" },
+    { source = "packaging/io.github.guideahon.rustmon.desktop", dest = "/usr/share/applications/io.github.guideahon.rustmon.desktop", mode = "644" },
+    { source = "packaging/io.github.guideahon.rustmon.metainfo.xml", dest = "/usr/share/metainfo/io.github.guideahon.rustmon.metainfo.xml", mode = "644" },
+    { source = "packaging/icons/hicolor/scalable/apps/io.github.guideahon.rustmon.svg", dest = "/usr/share/icons/hicolor/scalable/apps/io.github.guideahon.rustmon.svg", mode = "644" },
+    { source = "packaging/rustmond.system.service", dest = "/usr/lib/systemd/user/rustmond.service", mode = "644" },
+    { source = "README.md", dest = "/usr/share/doc/rustmon/README.md", mode = "644", doc = true },
 ]
 auto-req = "auto"

@@ -78,7 +78,7 @@ pub fn run(settings: Settings) -> anyhow::Result<()> {
 
     // Optional: open straight onto a given tab (handy for measuring RAM of a
     // specific view). Defaults to Performance.
-    if let Ok(t) = std::env::var("RPROC_TAB")
+    if let Ok(t) = std::env::var("RUSTMON_TAB")
         && let Ok(t) = t.parse::<i32>()
     {
         window.set_tab(t);

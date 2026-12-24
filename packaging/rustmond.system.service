@@ -1,10 +1,10 @@
 [Unit]
-Description=rproc background sampler
+Description=rustmon background sampler
 After=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/rproc --daemon
+ExecStart=/usr/bin/rustmon --daemon
 Restart=on-failure
 RestartSec=5
 

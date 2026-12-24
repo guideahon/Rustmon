@@ -8,4 +8,4 @@ export APPDIR
 export PATH="${APPDIR}/usr/bin:${PATH}"
 export LD_LIBRARY_PATH="${APPDIR}/usr/lib:${LD_LIBRARY_PATH:-}"
 
-exec "${APPDIR}/usr/bin/rproc" "$@"
+exec "${APPDIR}/usr/bin/rustmon" "$@"

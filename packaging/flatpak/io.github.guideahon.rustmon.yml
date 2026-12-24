@@ -1,0 +1,38 @@
+app-id: io.github.guideahon.rustmon
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: rustmon
+
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  - --filesystem=host:ro
+  - --talk-name=org.freedesktop.systemd1
+  - --system-talk-name=org.freedesktop.systemd1
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/rustmon/cargo
+
+modules:
+  - name: rustmon
+    buildsystem: simple
+    build-commands:
+      - cargo --offline build --release --verbose
+      - install -Dm755 target/release/rustmon /app/bin/rustmon
+      - install -Dm644 packaging/io.github.guideahon.rustmon.desktop
+          /app/share/applications/io.github.guideahon.rustmon.desktop
+      - install -Dm644 packaging/io.github.guideahon.rustmon.metainfo.xml
+          /app/share/metainfo/io.github.guideahon.rustmon.metainfo.xml
+      - install -Dm644 packaging/icons/hicolor/scalable/apps/io.github.guideahon.rustmon.svg
+          /app/share/icons/hicolor/scalable/apps/io.github.guideahon.rustmon.svg
+    sources:
+      - type: dir
+        path: ../..
+      - cargo-sources.json

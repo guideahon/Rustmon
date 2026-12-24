@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cut a new release of rproc.
+# Cut a new release of rustmon.
 # Prompts for the bump kind, then: bumps Cargo.toml, refreshes Cargo.lock,
 # commits, tags vX.Y.Z, and pushes. CI then builds and publishes
 # .deb / .rpm / .flatpak to GitHub Releases.

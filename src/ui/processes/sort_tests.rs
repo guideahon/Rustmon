@@ -30,7 +30,7 @@ fn sort_key_from_str_rejects_unknown() {
 #[test]
 fn sort_prefs_roundtrip_via_file() {
     let dir = std::env::temp_dir().join(format!(
-        "rproc-sort-prefs-{}-{:?}",
+        "rustmon-sort-prefs-{}-{:?}",
         std::process::id(),
         std::thread::current().id()
     ));
@@ -48,7 +48,7 @@ fn sort_prefs_roundtrip_via_file() {
 
 #[test]
 fn sort_prefs_missing_file_returns_none() {
-    let bogus = std::path::Path::new("/nonexistent/rproc/prefs.txt.does-not-exist");
+    let bogus = std::path::Path::new("/nonexistent/rustmon/prefs.txt.does-not-exist");
     assert_eq!(load_sort_prefs_from(bogus), None);
 }
 
@@ -57,7 +57,7 @@ fn sort_prefs_partial_file_returns_none() {
     // We refuse to apply a half-saved file rather than silently
     // defaulting one half — the user would never notice.
     let dir = std::env::temp_dir().join(format!(
-        "rproc-sort-partial-{}-{:?}",
+        "rustmon-sort-partial-{}-{:?}",
         std::process::id(),
         std::thread::current().id()
     ));

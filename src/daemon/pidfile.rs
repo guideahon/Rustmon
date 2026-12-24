@@ -11,7 +11,7 @@ use std::os::fd::AsRawFd;
 use std::path::{Path, PathBuf};
 
 pub fn pid_path() -> io::Result<PathBuf> {
-    Ok(super::storage::cache_dir()?.join("rprocd.pid"))
+    Ok(super::storage::cache_dir()?.join("rustmond.pid"))
 }
 
 pub struct PidFile {

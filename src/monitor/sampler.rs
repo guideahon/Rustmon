@@ -85,7 +85,7 @@ impl Sampler {
         let processes_active = Arc::new(AtomicBool::new(false));
         // Pre-fill the rolling history from the daemon's on-disk ring-buffer
         // so the user sees up to the last 60 s of activity as soon as the
-        // window opens — even if rproc was just relaunched. CPU per-core
+        // window opens — even if rustmon was just relaunched. CPU per-core
         // is the one detail series we don't persist (8–16× the storage
         // cost for little user value); it stays empty until the GUI samples.
         let mut initial = Snapshot::default();
@@ -103,7 +103,7 @@ impl Sampler {
         let active_t = processes_active.clone();
         let paused_t = paused.clone();
         thread::Builder::new()
-            .name("rproc-sampler".into())
+            .name("rustmon-sampler".into())
             .spawn(move || {
                 sampler_loop(
                     inner_t,

@@ -228,13 +228,13 @@ impl Settings {
             self.ui_scale_pct.load(Ordering::Relaxed)
         );
         if let Err(e) = std::fs::write(&path, body) {
-            eprintln!("rproc: failed to save settings: {e}");
+            eprintln!("rustmon: failed to save settings: {e}");
         }
     }
 }
 
 /// Path to the persisted config file, following the XDG base-dir spec
-/// (`$XDG_CONFIG_HOME/rproc/config`, falling back to `~/.config/rproc/config`).
+/// (`$XDG_CONFIG_HOME/rustmon/config`, falling back to `~/.config/rustmon/config`).
 /// Creates the parent directory if needed.
 fn config_path() -> std::io::Result<PathBuf> {
     let base = std::env::var("XDG_CONFIG_HOME")
@@ -248,7 +248,7 @@ fn config_path() -> std::io::Result<PathBuf> {
         .ok_or_else(|| {
             std::io::Error::new(std::io::ErrorKind::NotFound, "no HOME or XDG_CONFIG_HOME")
         })?;
-    let dir = base.join("rproc");
+    let dir = base.join("rustmon");
     std::fs::create_dir_all(&dir)?;
     Ok(dir.join("config"))
 }

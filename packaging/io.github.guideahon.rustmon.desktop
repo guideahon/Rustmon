@@ -1,12 +1,12 @@
 [Desktop Entry]
 Type=Application
-Name=rproc
+Name=Rustmon
 GenericName=System Monitor
 Comment=Resource and process monitor for Linux
-Exec=rproc
-Icon=io.github.trystan_sa.rproc
+Exec=rustmon
+Icon=io.github.guideahon.rustmon
 Terminal=false
 Categories=System;Monitor;
 Keywords=process;monitor;cpu;memory;system;task;
 StartupNotify=true
-StartupWMClass=rproc
+StartupWMClass=rustmon

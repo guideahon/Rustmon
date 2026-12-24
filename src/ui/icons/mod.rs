@@ -15,7 +15,7 @@ use freedesktop::{build_index, compute_icon_uri, has_entry};
 /// `stat()` scans — runs on a worker thread so it never blocks the UI. A cache
 /// miss enqueues a request and renders a placeholder; the icon pops in once the
 /// worker answers and the next UI poll reads the filled cache. Results persist
-/// to `~/.cache/rproc/icons.tsv`, so a warm cache serves most rows from memory
+/// to `~/.cache/rustmon/icons.tsv`, so a warm cache serves most rows from memory
 /// without touching the worker.
 pub struct Resolver {
     /// Spawned lazily on the first [`Resolver::pump`].
@@ -113,7 +113,7 @@ impl Resolver {
         None
     }
 
-    /// Seeds `uri_cache` from `~/.cache/rproc/icons.tsv` when the file is
+    /// Seeds `uri_cache` from `~/.cache/rustmon/icons.tsv` when the file is
     /// younger than [`CACHE_TTL`]. Positive entries are validated against the
     /// filesystem once here — an app may have been updated or removed between
     /// runs — and dead ones are dropped so they get recomputed this session.
@@ -281,7 +281,7 @@ fn make_key(proc_name: &str, exe_path: &str) -> String {
     key
 }
 
-/// Path to the persisted icon cache under the shared `~/.cache/rproc` dir.
+/// Path to the persisted icon cache under the shared `~/.cache/rustmon` dir.
 fn cache_path() -> Option<PathBuf> {
     crate::daemon::storage::cache_dir()
         .ok()

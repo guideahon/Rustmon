@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.trystan_sa.rproc</id>
+  <id>io.github.guideahon.rustmon</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
-  <name>rproc</name>
+  <name>Rustmon</name>
   <summary>Resource and process monitor for Linux</summary>
-  <developer id="io.github.trystan_sa">
-    <name>Trystan Sarrade</name>
+  <developer id="io.github.guideahon">
+    <name>Rustmon contributors</name>
   </developer>
   <description>
     <p>
-      rproc is a resource and process monitor for Linux, inspired by the
+      rustmon is a resource and process monitor for Linux, inspired by the
       Windows 11 Task Manager. It shows live CPU, memory, disk, network
       and GPU usage along with the full process tree.
     </p>
@@ -23,10 +23,10 @@
       <li>Adjustable refresh rate.</li>
     </ul>
   </description>
-  <launchable type="desktop-id">io.github.trystan_sa.rproc.desktop</launchable>
-  <url type="homepage">https://github.com/Trystan-SA/rproc</url>
-  <url type="bugtracker">https://github.com/Trystan-SA/rproc/issues</url>
-  <url type="vcs-browser">https://github.com/Trystan-SA/rproc</url>
+  <launchable type="desktop-id">io.github.guideahon.rustmon.desktop</launchable>
+  <url type="homepage">https://github.com/guideahon/Rustmon</url>
+  <url type="bugtracker">https://github.com/guideahon/Rustmon/issues</url>
+  <url type="vcs-browser">https://github.com/guideahon/Rustmon</url>
   <categories>
     <category>System</category>
     <category>Monitor</category>
@@ -34,15 +34,15 @@
   <content_rating type="oars-1.1"/>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/Trystan-SA/rproc/main/img/capture1.png</image>
+      <image>https://raw.githubusercontent.com/guideahon/Rustmon/main/img/capture1.png</image>
       <caption>Performance view with live CPU, memory and GPU charts</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/Trystan-SA/rproc/main/img/capture2.png</image>
+      <image>https://raw.githubusercontent.com/guideahon/Rustmon/main/img/capture2.png</image>
       <caption>Processes tab</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/Trystan-SA/rproc/main/img/capture3.png</image>
+      <image>https://raw.githubusercontent.com/guideahon/Rustmon/main/img/capture3.png</image>
       <caption>Startup apps</caption>
     </screenshot>
   </screenshots>
